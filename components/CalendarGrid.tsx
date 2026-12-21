@@ -15,6 +15,7 @@ import { EffectiveDay, PersistedState } from '@/lib/types';
 interface CalendarGridProps {
   days: EffectiveDay[];
   selectedDate: string;
+  todayDate: string | null;
   state: PersistedState;
   onSelectDate: (date: string) => void;
 }
@@ -24,6 +25,7 @@ const WEEKDAY_LABELS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 export function CalendarGrid({
   days,
   selectedDate,
+  todayDate,
   state,
   onSelectDate,
 }: CalendarGridProps) {
@@ -49,6 +51,7 @@ export function CalendarGrid({
       {/* iPhone / compact mobile list */}
       <div className="divide-y divide-gray-100 overflow-hidden rounded-xl border border-gray-200 bg-white md:hidden">
         {days.map(({ day, coreTasks, srTasks, budget }) => {
+          const isToday = day.date === todayDate;
           const totalTasks = coreTasks.length + srTasks.length;
           const doneTasks =
             coreTasks.filter((c) => state.completed[c.task.id]).length +
@@ -60,9 +63,18 @@ export function CalendarGrid({
             return (
               <div
                 key={day.date}
-                className="holiday-stripe flex min-h-[52px] items-center justify-between px-4 py-3 text-sm text-gray-400"
+                className={`holiday-stripe flex min-h-[52px] items-center justify-between px-4 py-3 text-sm ${
+                  isToday ? 'ring-1 ring-inset ring-violet-300' : ''
+                } text-gray-400`}
               >
-                <span>{formatDayHeader(day.date)}</span>
+                <div className="flex items-center gap-2">
+                  <span>{formatDayHeader(day.date)}</span>
+                  {isToday && (
+                    <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-medium text-violet-700">
+                      Today
+                    </span>
+                  )}
+                </div>
                 <span className="inline-flex items-center gap-1 text-xs">
                   <Lock className="h-3 w-3" />
                   Day off
@@ -75,19 +87,32 @@ export function CalendarGrid({
             <Link
               key={day.date}
               href={`/?date=${day.date}`}
-              className="flex min-h-[60px] items-center justify-between gap-3 px-4 py-3 transition-colors active:bg-violet-50/60"
+              className={`flex min-h-[60px] items-center justify-between gap-3 px-4 py-3 transition-colors active:bg-violet-50/60 ${
+                isToday ? 'bg-violet-50/45' : ''
+              }`}
             >
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-medium text-gray-900">
+                  <span
+                    className={`text-sm font-medium ${
+                      isToday ? 'text-violet-800' : 'text-gray-900'
+                    }`}
+                  >
                     {formatDayHeader(day.date)}
                   </span>
+                  {isToday && (
+                    <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-medium text-violet-700">
+                      Today
+                    </span>
+                  )}
                   {hasExtraFocus && !allDone && (
                     <span className="h-2 w-2 shrink-0 rounded-full bg-violet-400" />
                   )}
                 </div>
                 <div className="mt-0.5 truncate text-xs text-gray-500">
-                  {coreTasks.map((c) => getShortTaskLabel(c.task)).join(', ')}
+                  {totalTasks === 0
+                    ? 'Nothing scheduled'
+                    : coreTasks.map((c) => getShortTaskLabel(c.task)).join(', ')}
                   {srTasks.length > 0 &&
                     `${coreTasks.length ? ' · ' : ''}${srTasks.length} ${
                       srTasks.length === 1 ? 'review' : 'reviews'
@@ -100,11 +125,11 @@ export function CalendarGrid({
                   <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-violet-100 text-violet-700">
                     <Check className="h-3.5 w-3.5" strokeWidth={2.5} />
                   </span>
-                ) : (
+                ) : totalTasks > 0 ? (
                   <span className="text-xs tabular-nums text-gray-400">
                     {doneTasks}/{totalTasks}
                   </span>
-                )}
+                ) : null}
                 <ChevronRight className="h-4 w-4 text-gray-300" />
               </div>
             </Link>
@@ -138,6 +163,7 @@ export function CalendarGrid({
 
             const { day, coreTasks, srTasks, budget } = entry;
             const isSelected = day.date === selectedDate;
+            const isToday = day.date === todayDate;
             const dayNum = formatDayNumber(day.date);
             const showMonth = idx === firstOffset || dayNum === 1;
             const totalTasks = coreTasks.length + srTasks.length;
@@ -150,6 +176,8 @@ export function CalendarGrid({
               ? 'holiday-stripe'
               : isSelected
               ? 'bg-violet-50/60'
+              : isToday
+              ? 'bg-violet-50/35 hover:bg-violet-50/50'
               : 'bg-white hover:bg-violet-50/25';
 
             return (
@@ -158,22 +186,33 @@ export function CalendarGrid({
                 type="button"
                 onClick={() => onSelectDate(day.date)}
                 className={`relative flex min-h-[112px] flex-col justify-between p-2 text-left transition-colors focus:outline-none ${cellSurface} ${
-                  isSelected ? 'z-10 ring-2 ring-inset ring-violet-400' : ''
+                  isSelected
+                    ? 'z-10 ring-2 ring-inset ring-violet-400'
+                    : isToday
+                    ? 'z-10 ring-1 ring-inset ring-violet-300'
+                    : ''
                 }`}
               >
                 <div>
                   <div className="flex items-start justify-between gap-1">
-                    <span
-                      className={`text-xs tabular-nums ${
-                        isSelected
-                          ? 'font-medium text-violet-700'
-                          : budget.isLockedHoliday
-                          ? 'text-gray-400'
-                          : 'font-medium text-gray-900'
-                      }`}
-                    >
-                      {showMonth ? `${formatMonthShort(day.date)} ${dayNum}` : dayNum}
-                    </span>
+                    <div className="flex items-center gap-1">
+                      <span
+                        className={`text-xs tabular-nums ${
+                          isToday || isSelected
+                            ? 'font-medium text-violet-700'
+                            : budget.isLockedHoliday
+                            ? 'text-gray-400'
+                            : 'font-medium text-gray-900'
+                        }`}
+                      >
+                        {showMonth ? `${formatMonthShort(day.date)} ${dayNum}` : dayNum}
+                      </span>
+                      {isToday && (
+                        <span className="rounded-full bg-violet-100 px-1.5 py-px text-[9px] font-medium text-violet-700">
+                          Today
+                        </span>
+                      )}
+                    </div>
 
                     {budget.isLockedHoliday ? (
                       <Lock className="h-3 w-3 shrink-0 text-gray-400" />

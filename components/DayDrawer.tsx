@@ -15,12 +15,19 @@ import { CoreTask, EffectiveDay, PersistedState, SrTask } from '@/lib/types';
 
 interface DayDrawerProps {
   entry: EffectiveDay;
+  todayDate: string | null;
   state: PersistedState;
   onToggleComplete: (taskId: string) => void;
 }
 
-export function DayDrawer({ entry, state, onToggleComplete }: DayDrawerProps) {
+export function DayDrawer({
+  entry,
+  todayDate,
+  state,
+  onToggleComplete,
+}: DayDrawerProps) {
   const { day, coreTasks, srTasks, budget } = entry;
+  const isToday = day.date === todayDate;
 
   const renderCoreTask = ({ task }: { task: CoreTask }) => {
     const done = Boolean(state.completed[task.id]);
@@ -141,9 +148,16 @@ export function DayDrawer({ entry, state, onToggleComplete }: DayDrawerProps) {
       className="hidden rounded-xl border border-gray-200 bg-white p-4 md:block lg:sticky lg:top-6"
     >
       <div className="flex items-center justify-between gap-2 border-b border-gray-100 pb-3">
-        <h2 className="text-base font-medium text-gray-900">
-          {formatDayHeader(day.date)}
-        </h2>
+        <div className="flex flex-wrap items-center gap-2">
+          <h2 className="text-base font-medium text-gray-900">
+            {formatDayHeader(day.date)}
+          </h2>
+          {isToday && (
+            <span className="rounded-full bg-violet-100 px-2 py-0.5 text-[10px] font-medium text-violet-700">
+              Today
+            </span>
+          )}
+        </div>
 
         <Link
           href={`/?date=${day.date}`}

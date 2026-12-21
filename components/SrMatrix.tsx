@@ -12,6 +12,7 @@ import { CalendarData, EffectiveDay, PersistedState, SrTask } from '@/lib/types'
 interface SrMatrixProps {
   calendar: CalendarData;
   effectiveDays: EffectiveDay[];
+  todayDate: string | null;
   state: PersistedState;
   onToggleComplete: (taskId: string) => void;
   onSelectDate: (date: string) => void;
@@ -26,6 +27,7 @@ const INTERVALS: Array<{ units: 1 | 3 | 7; label: string }> = [
 export function SrMatrix({
   calendar,
   effectiveDays,
+  todayDate,
   state,
   onToggleComplete,
   onSelectDate,
@@ -120,6 +122,8 @@ export function SrMatrix({
                     }
 
                     const done = Boolean(state.completed[hit.task.id]);
+                    const isToday = hit.date === todayDate;
+                    const isPast = Boolean(todayDate && hit.date < todayDate && !done);
 
                     return (
                       <td key={col.units} className="px-3 py-1.5 whitespace-nowrap">
@@ -130,6 +134,10 @@ export function SrMatrix({
                             className={`inline-flex min-h-[36px] items-center gap-1.5 rounded-full border px-3 text-[11px] tabular-nums transition-colors ${
                               done
                                 ? 'border-violet-300 bg-violet-100/80 font-medium text-violet-800'
+                                : isToday
+                                ? 'border-violet-400 bg-violet-50 font-medium text-violet-800 ring-1 ring-violet-300'
+                                : isPast
+                                ? 'border-violet-200 bg-violet-50/50 text-violet-700 hover:border-violet-300'
                                 : 'border-gray-200 bg-white text-gray-700 hover:border-violet-300 hover:bg-violet-50'
                             }`}
                           >

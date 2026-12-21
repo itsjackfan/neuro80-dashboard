@@ -1,13 +1,14 @@
 'use client';
 
 import Link from 'next/link';
-import { ChangeEvent, useMemo, useRef, useState } from 'react';
+import { ChangeEvent, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, Download, RotateCcw, Upload } from 'lucide-react';
 import { CalendarGrid } from './CalendarGrid';
 import { DayDrawer } from './DayDrawer';
 import { KpiStrip } from './KpiStrip';
 import { SrMatrix } from './SrMatrix';
 import { CalendarData } from '@/lib/types';
+import { useLocalToday } from '@/lib/useLocalToday';
 import { sanitizeImportedState, useStudyState } from '@/lib/useStudyState';
 import { buildEffectiveSchedule, computeKpis } from '@/lib/validators';
 
@@ -18,13 +19,30 @@ interface ProgramViewProps {
 
 export function ProgramView({ calendar, source }: ProgramViewProps) {
   const { state, setState, toggleComplete, resetAll } = useStudyState();
+  const { deviceToday, resolvedToday } = useLocalToday(calendar);
 
   const [selectedDate, setSelectedDate] = useState<string>(
     calendar.days[0]?.date ?? '2026-12-21'
   );
+  const manualPickRef = useRef(false);
   const [confirmReset, setConfirmReset] = useState(false);
   const [importError, setImportError] = useState<string | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (!deviceToday || manualPickRef.current) return;
+    setSelectedDate(resolvedToday);
+  }, [deviceToday, resolvedToday]);
+
+  const handleSelectDate = (date: string) => {
+    manualPickRef.current = date !== resolvedToday;
+    setSelectedDate(date);
+  };
+
+  const handleJumpToday = () => {
+    manualPickRef.current = false;
+    setSelectedDate(resolvedToday);
+  };
 
   const effectiveDays = useMemo(
     () => buildEffectiveSchedule(calendar, state),
@@ -100,6 +118,16 @@ export function ProgramView({ calendar, source }: ProgramViewProps) {
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          {deviceToday && selectedDate !== resolvedToday && (
+            <button
+              type="button"
+              onClick={handleJumpToday}
+              className="inline-flex min-h-[40px] items-center rounded-full border border-violet-200 bg-violet-50 px-4 text-xs font-medium text-violet-700 transition-colors hover:bg-violet-100"
+            >
+              Today
+            </button>
+          )}
+
           <button
             type="button"
             onClick={handleExport}
@@ -168,13 +196,15 @@ export function ProgramView({ calendar, source }: ProgramViewProps) {
         <CalendarGrid
           days={effectiveDays}
           selectedDate={selectedEntry?.day.date ?? selectedDate}
+          todayDate={deviceToday}
           state={state}
-          onSelectDate={setSelectedDate}
+          onSelectDate={handleSelectDate}
         />
 
         {selectedEntry && (
           <DayDrawer
             entry={selectedEntry}
+            todayDate={deviceToday}
             state={state}
             onToggleComplete={toggleComplete}
           />
@@ -185,9 +215,10 @@ export function ProgramView({ calendar, source }: ProgramViewProps) {
         <SrMatrix
           calendar={calendar}
           effectiveDays={effectiveDays}
+          todayDate={deviceToday}
           state={state}
           onToggleComplete={toggleComplete}
-          onSelectDate={setSelectedDate}
+          onSelectDate={handleSelectDate}
         />
       </div>
     </div>

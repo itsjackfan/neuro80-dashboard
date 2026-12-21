@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Check,
@@ -20,6 +20,7 @@ import {
   isLectureL12toL20,
 } from '@/lib/format';
 import { CalendarData, CoreTask, SrTask } from '@/lib/types';
+import { useLocalToday } from '@/lib/useLocalToday';
 import { useStudyState } from '@/lib/useStudyState';
 import { buildEffectiveSchedule } from '@/lib/validators';
 
@@ -29,40 +30,42 @@ interface TodayViewProps {
 
 type ViewMode = 'day' | 'lecture';
 
-function getDefaultDate(calendar: CalendarData): string {
-  const dates = calendar.days.map((d) => d.date);
-  const first = dates[0] ?? '2026-12-21';
-  const last = dates[dates.length - 1] ?? '2027-01-14';
-  const now = new Date();
-  const localIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(
-    2,
-    '0'
-  )}-${String(now.getDate()).padStart(2, '0')}`;
-  if (localIso >= first && localIso <= last && dates.includes(localIso)) {
-    return localIso;
-  }
-  return first;
-}
-
 export function TodayView({ calendar }: TodayViewProps) {
   const { state, toggleComplete, setLectureStage } = useStudyState();
+  const { deviceToday, resolvedToday } = useLocalToday(calendar);
 
-  const defaultDate = useMemo(() => getDefaultDate(calendar), [calendar]);
-  const [selectedDate, setSelectedDate] = useState<string>(defaultDate);
+  const [selectedDate, setSelectedDate] = useState<string>(
+    calendar.days[0]?.date ?? '2026-12-21'
+  );
   const [viewMode, setViewMode] = useState<ViewMode>('day');
+  const manualPickRef = useRef(false);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const requested = params.get('date');
     if (requested && calendar.days.some((d) => d.date === requested)) {
+      manualPickRef.current = true;
       setSelectedDate(requested);
-    } else {
-      setSelectedDate(defaultDate);
     }
     if (params.get('view') === 'lectures') {
       setViewMode('lecture');
     }
-  }, [calendar.days, defaultDate]);
+  }, [calendar.days]);
+
+  useEffect(() => {
+    if (!deviceToday || manualPickRef.current) return;
+    setSelectedDate(resolvedToday);
+  }, [deviceToday, resolvedToday]);
+
+  const handleStepDate = (date: string) => {
+    manualPickRef.current = date !== resolvedToday;
+    setSelectedDate(date);
+  };
+
+  const handleJumpToday = () => {
+    manualPickRef.current = false;
+    setSelectedDate(resolvedToday);
+  };
 
   const effectiveDays = useMemo(
     () => buildEffectiveSchedule(calendar, state),
@@ -281,7 +284,7 @@ export function TodayView({ calendar }: TodayViewProps) {
           <button
             type="button"
             disabled={!prevDay}
-            onClick={() => prevDay && setSelectedDate(prevDay)}
+            onClick={() => prevDay && handleStepDate(prevDay)}
             aria-label="Previous day"
             className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition-all duration-150 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-25"
           >
@@ -298,18 +301,23 @@ export function TodayView({ calendar }: TodayViewProps) {
           <div className="mt-1 flex min-h-[22px] items-center justify-center gap-2">
             {viewMode === 'day' ? (
               <>
+                {day.date === deviceToday && (
+                  <span className="rounded-full bg-violet-100 px-2.5 py-0.5 text-[11px] font-medium text-violet-700">
+                    Today
+                  </span>
+                )}
                 {!budget.isLockedHoliday && totalTasks > 0 && (
                   <span className="text-sm tabular-nums text-gray-400">
                     {doneTasks} / {totalTasks}
                   </span>
                 )}
-                {selectedDate !== defaultDate && (
+                {deviceToday && selectedDate !== resolvedToday && (
                   <button
                     type="button"
-                    onClick={() => setSelectedDate(defaultDate)}
-                    className="rounded-full bg-violet-50 px-2.5 py-0.5 text-[11px] font-medium text-violet-700 transition-colors hover:bg-violet-100"
+                    onClick={handleJumpToday}
+                    className="rounded-full border border-violet-200 bg-violet-50 px-2.5 py-0.5 text-[11px] font-medium text-violet-700 transition-colors hover:bg-violet-100"
                   >
-                    Today
+                    Jump to today
                   </button>
                 )}
               </>
@@ -325,7 +333,7 @@ export function TodayView({ calendar }: TodayViewProps) {
           <button
             type="button"
             disabled={!nextDay}
-            onClick={() => nextDay && setSelectedDate(nextDay)}
+            onClick={() => nextDay && handleStepDate(nextDay)}
             aria-label="Next day"
             className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-gray-200 text-gray-600 transition-all duration-150 hover:border-violet-300 hover:bg-violet-50 hover:text-violet-700 active:scale-95 disabled:cursor-not-allowed disabled:opacity-25"
           >
@@ -348,7 +356,7 @@ export function TodayView({ calendar }: TodayViewProps) {
       {viewMode === 'lecture' ? (
         <LectureDeckView
           effectiveDays={effectiveDays}
-          todayDate={day.date}
+          todayDate={resolvedToday}
           state={state}
           onSetStage={setLectureStage}
         />
@@ -360,7 +368,7 @@ export function TodayView({ calendar }: TodayViewProps) {
               {nextDay && (
                 <button
                   type="button"
-                  onClick={() => setSelectedDate(nextDay)}
+                  onClick={() => handleStepDate(nextDay)}
                   className="mt-6 inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-violet-200 bg-white px-5 text-sm font-medium text-violet-700 transition-all duration-150 hover:bg-violet-50 active:scale-[0.98]"
                 >
                   Next day
@@ -393,7 +401,7 @@ export function TodayView({ calendar }: TodayViewProps) {
                   {nextDay && (
                     <button
                       type="button"
-                      onClick={() => setSelectedDate(nextDay)}
+                      onClick={() => handleStepDate(nextDay)}
                       className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-violet-600 px-5 text-sm font-medium text-white transition-all duration-150 hover:bg-violet-700 active:scale-[0.98]"
                     >
                       Next day
