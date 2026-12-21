@@ -83,7 +83,7 @@ export function ProgramView({ calendar, source }: ProgramViewProps) {
   };
 
   return (
-    <div className="mx-auto max-w-[1380px] px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
+    <div className="mx-auto max-w-[1380px] overflow-x-clip px-4 py-5 sm:px-6 sm:py-7 lg:px-8 lg:py-8">
       <header className="mb-6 flex flex-col gap-4 border-b border-gray-200 pb-5 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <Link

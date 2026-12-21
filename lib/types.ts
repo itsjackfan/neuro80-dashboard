@@ -63,10 +63,14 @@ export interface CalendarData {
   days: CalendarDay[];
 }
 
+export type LectureStage = 'learn' | 'review' | 'done';
+
 export interface PersistedState {
   completed: Record<string, boolean>;
   loggedHours: Record<string, number>;
   reschedules: Record<string, string>;
+  lectureStage?: Record<string, LectureStage>;
+  updatedAt?: number;
 }
 
 export type ScheduledTask =

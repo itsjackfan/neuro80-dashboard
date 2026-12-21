@@ -156,56 +156,153 @@ export function friendlyLectureLabel(lecture: string): string {
   return `Lecture ${lecture.replace(/^L/, '')}`;
 }
 
+function pickLine(seed: string, lines: string[]): string {
+  let hash = 0;
+  for (let i = 0; i < seed.length; i += 1) {
+    hash = (hash * 31 + seed.charCodeAt(i)) | 0;
+  }
+  return lines[Math.abs(hash) % lines.length];
+}
+
 export function friendlyTaskSubline(task: CoreTask): string {
   const eta = `~${formatHours(task.estimated_hours)}`;
 
   if (task.category === 'lecture') {
     if (task.part) {
       return task.part.current === 1
-        ? `First half · ${eta} — easy pace, just start.`
-        : `Second half · ${eta} — almost wrapped up.`;
+        ? `First half · ${eta} — ${pickLine(task.id, [
+            'easy pace, Angelina.',
+            'just get a foothold today.',
+            'half is plenty for now.',
+            'slow and steady wins this.',
+          ])}`
+        : `Second half · ${eta} — ${pickLine(task.id, [
+            'you already did the hard start.',
+            'wrap this one up, Angelina.',
+            'home stretch on this lecture.',
+            'almost off your plate.',
+          ])}`;
     }
     if (task.difficulty === 'hard') {
-      return `Full lecture · ${eta} — take your time with this one.`;
+      return `Full lecture · ${eta} — ${pickLine(task.id, [
+        'dense one, take breaks, Angelina.',
+        'no rush — let it sink in.',
+        'tricky topic, future-you will thank you.',
+        'tea recommended for this one.',
+      ])}`;
     }
-    return `Full lecture · ${eta} — smooth one, you've got this.`;
+    return `Full lecture · ${eta} — ${pickLine(task.id, [
+      'smooth one, Angelina.',
+      'nice momentum builder.',
+      'lighter one — enjoy the flow.',
+      "you've got this down.",
+    ])}`;
   }
 
   if (task.category === 'pset') {
     if (task.part) {
       return task.part.current === 1
-        ? `Part 1 of the problem set · ${eta} — warm up gently.`
-        : `Finish the problem set · ${eta} — home stretch.`;
+        ? `First chunk of the problem set · ${eta} — ${pickLine(task.id, [
+            'warm up gently, Angelina.',
+            'just chip away at it.',
+            'getting started is half of it.',
+          ])}`
+        : `Rest of the problem set · ${eta} — ${pickLine(task.id, [
+            'you know the drill now.',
+            'finish strong, Angelina.',
+            'last stretch on this set.',
+          ])}`;
     }
-    return `Full problem set · ${eta} — take breaks when you need.`;
+    return `Full problem set · ${eta} — ${pickLine(task.id, [
+      'messy drafts count, Angelina.',
+      'pause whenever your brain asks.',
+      'one problem at a time.',
+      'practice makes it stick.',
+    ])}`;
   }
 
   if (task.category === 'exam') {
     const isFinal = /2/.test(task.title);
     return isFinal
-      ? `Timed practice exam · ${eta} — trust what you know.`
-      : `Timed practice exam · ${eta} — just a calm dry run.`;
+      ? `Timed practice exam · ${eta} — trust your prep, Angelina.`
+      : `Timed practice exam · ${eta} — just a calm dry run, Angelina.`;
   }
 
   if (task.category === 'review') {
     const isFinal = /2/.test(task.title);
     return isFinal
-      ? `Go over answers · ${eta} — final lap.`
+      ? `Go over answers · ${eta} — you made it, Angelina.`
       : `Go over answers · ${eta} — spot the easy wins.`;
   }
 
-  return `${eta} — one step at a time.`;
+  return `${eta} — one step at a time, Angelina.`;
 }
 
 export function friendlyReviewSubline(task: SrTask): string {
   const eta = `~${formatHours(task.estimated_hours)}`;
   if (task.interval_units === 1) {
-    return `Quick recall check · ${eta} — keep it light.`;
+    return `Quick recall · ${eta} — ${pickLine(task.id, [
+      'keep it light, Angelina.',
+      'just a fast skim from memory.',
+      'no perfection needed here.',
+      'peek, recall, move on.',
+    ])}`;
   }
   if (task.interval_units === 3) {
-    return `Second pass from memory · ${eta} — it clicks faster.`;
+    return `Second pass · ${eta} — ${pickLine(task.id, [
+      'it clicks faster this time.',
+      'surprise yourself, Angelina.',
+      'shorter than it looks.',
+      'shaking loose the cobwebs.',
+    ])}`;
   }
-  return `Final quick refresh · ${eta} — almost locked in.`;
+  return `Final refresh · ${eta} — ${pickLine(task.id, [
+    'basically locked in now.',
+    'victory lap, Angelina.',
+    'one last quick check.',
+    'look how much stuck.',
+  ])}`;
+}
+
+export function friendlyDeckSubline(
+  lecture: string,
+  mode: 'learn' | 'review',
+  extraFocus: boolean,
+  parts: number,
+  estimatedHours: number,
+  reviewHours: number
+): string {
+  if (mode === 'learn') {
+    const eta = `~${formatHours(estimatedHours)}`;
+    if (parts > 1) {
+      return `${parts} parts · ${eta} — ${pickLine(`${lecture}-l`, [
+        'split it up, Angelina.',
+        'chunk it gently.',
+        'two sittings is totally fair.',
+      ])}`;
+    }
+    if (extraFocus) {
+      return `Full lecture · ${eta} — ${pickLine(`${lecture}-l`, [
+        'take your time, Angelina.',
+        'bring a snack for this one.',
+        'deep one — go steady.',
+      ])}`;
+    }
+    return `Full lecture · ${eta} — ${pickLine(`${lecture}-l`, [
+      'nice easy start, Angelina.',
+      'lighter one to cruise through.',
+      'smooth sailing today.',
+      "you're moving right along.",
+    ])}`;
+  }
+
+  const eta = `~${formatHours(reviewHours || 0.5)}`;
+  return `Quick review · ${eta} — ${pickLine(`${lecture}-r`, [
+    'it comes back fast, Angelina.',
+    'just test what stuck.',
+    'quick confidence boost.',
+    'lighter pass this round.',
+  ])}`;
 }
 
 export function friendlyDayNote(note: string): string {
