@@ -1,0 +1,966 @@
+{
+  "meta": {
+    "title": "Winter Break Study Curriculum (L9-L22 + L8 SR + 7 Psets + 2 Practice Exams)",
+    "start_date": "2026-12-21",
+    "end_date": "2027-01-14",
+    "excluded_holidays": [
+      "2026-12-25",
+      "2027-01-01"
+    ],
+    "pre_completed_lectures": [
+      "L8"
+    ],
+    "rules": {
+      "global_max_hours_per_day": 4,
+      "week_1_light_weekdays_max_hours": 2,
+      "week_1_light_weekend_max_hours": 2.5,
+      "week_2_monday_light_max_hours": 2,
+      "week_2_ramp_tue_to_sun_target_hours": "2.5-3.0",
+      "spaced_repetition_intervals_units": [
+        1,
+        3,
+        7
+      ],
+      "hard_lectures": [
+        "L12",
+        "L13",
+        "L14",
+        "L15",
+        "L16",
+        "L17",
+        "L18",
+        "L19",
+        "L20"
+      ],
+      "shadowing_schedule": "08:30-17:30 weekdays"
+    },
+    "units": [
+      {
+        "unit": "Unit 1",
+        "lectures": [
+          "L8",
+          "L9"
+        ],
+        "pset": "Pset 1"
+      },
+      {
+        "unit": "Unit 2",
+        "lectures": [
+          "L10",
+          "L11"
+        ],
+        "pset": "Pset 2"
+      },
+      {
+        "unit": "Unit 3",
+        "lectures": [
+          "L12",
+          "L13"
+        ],
+        "pset": "Pset 3"
+      },
+      {
+        "unit": "Unit 4",
+        "lectures": [
+          "L14",
+          "L15"
+        ],
+        "pset": "Pset 4"
+      },
+      {
+        "unit": "Unit 5",
+        "lectures": [
+          "L16",
+          "L17",
+          "L18"
+        ],
+        "pset": "Pset 5"
+      },
+      {
+        "unit": "Unit 6",
+        "lectures": [
+          "L19",
+          "L20"
+        ],
+        "pset": "Pset 6"
+      },
+      {
+        "unit": "Unit 7",
+        "lectures": [
+          "L21",
+          "L22"
+        ],
+        "pset": "Pset 7"
+      }
+    ]
+  },
+  "days": [
+    {
+      "date": "2026-12-21",
+      "day_of_week": "Mon",
+      "day_type": "weekday",
+      "max_hours": 2,
+      "unit": "Unit 1",
+      "core_tasks": [
+        {
+          "id": "core-l9",
+          "title": "Lecture 9 Review",
+          "lecture": "L9",
+          "category": "lecture",
+          "difficulty": "standard",
+          "estimated_hours": 1.25
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l8-u1",
+          "lecture": "L8",
+          "interval_units": 1,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Light kickoff (1.5h total). L8 is already done; review L9 and start L8 SR (+1u)."
+    },
+    {
+      "date": "2026-12-22",
+      "day_of_week": "Tue",
+      "day_type": "weekday",
+      "max_hours": 2,
+      "unit": "Unit 2",
+      "core_tasks": [
+        {
+          "id": "core-l10",
+          "title": "Lecture 10 Review",
+          "lecture": "L10",
+          "category": "lecture",
+          "difficulty": "standard",
+          "estimated_hours": 1.25
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l9-u1",
+          "lecture": "L9",
+          "interval_units": 1,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Light weekday (1.5h total)."
+    },
+    {
+      "date": "2026-12-23",
+      "day_of_week": "Wed",
+      "day_type": "weekday",
+      "max_hours": 2,
+      "unit": "Unit 2",
+      "core_tasks": [
+        {
+          "id": "core-l11",
+          "title": "Lecture 11 Review",
+          "lecture": "L11",
+          "category": "lecture",
+          "difficulty": "standard",
+          "estimated_hours": 1.25
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l8-u3",
+          "lecture": "L8",
+          "interval_units": 3,
+          "estimated_hours": 0.25
+        },
+        {
+          "id": "sr-l10-u1",
+          "lecture": "L10",
+          "interval_units": 1,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Light weekday (1.75h total). Completes Unit 2 lectures."
+    },
+    {
+      "date": "2026-12-24",
+      "day_of_week": "Thu",
+      "day_type": "weekday",
+      "max_hours": 2,
+      "unit": "Unit 3",
+      "core_tasks": [
+        {
+          "id": "core-l12-p1",
+          "title": "Lecture 12 Deep-Dive (Part 1 of 2)",
+          "lecture": "L12",
+          "category": "lecture",
+          "difficulty": "hard",
+          "part": {
+            "current": 1,
+            "total": 2
+          },
+          "estimated_hours": 1.25
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l9-u3",
+          "lecture": "L9",
+          "interval_units": 3,
+          "estimated_hours": 0.25
+        },
+        {
+          "id": "sr-l11-u1",
+          "lecture": "L11",
+          "interval_units": 1,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Light Christmas Eve session (1.75h total). Easy start on L12."
+    },
+    {
+      "date": "2026-12-25",
+      "day_of_week": "Fri",
+      "day_type": "holiday",
+      "max_hours": 0,
+      "unit": "Holiday",
+      "core_tasks": [],
+      "sr_tasks": [],
+      "notes": "Christmas Day — Excluded from study schedule."
+    },
+    {
+      "date": "2026-12-26",
+      "day_of_week": "Sat",
+      "day_type": "weekend",
+      "max_hours": 2.5,
+      "unit": "Unit 1",
+      "core_tasks": [
+        {
+          "id": "core-pset1",
+          "title": "Problem Set 1 (Unit 1: L8-L9)",
+          "category": "pset",
+          "difficulty": "standard",
+          "estimated_hours": 2
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l10-u3",
+          "lecture": "L10",
+          "interval_units": 3,
+          "estimated_hours": 0.25
+        },
+        {
+          "id": "sr-l8-u7",
+          "lecture": "L8",
+          "interval_units": 7,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Lightened post-Christmas weekend (2.5h total). Completes L8 1-3-7 SR cycle."
+    },
+    {
+      "date": "2026-12-27",
+      "day_of_week": "Sun",
+      "day_type": "weekend",
+      "max_hours": 2.5,
+      "unit": "Unit 2",
+      "core_tasks": [
+        {
+          "id": "core-pset2",
+          "title": "Problem Set 2 (Unit 2: L10-L11)",
+          "category": "pset",
+          "difficulty": "standard",
+          "estimated_hours": 2
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l11-u3",
+          "lecture": "L11",
+          "interval_units": 3,
+          "estimated_hours": 0.25
+        },
+        {
+          "id": "sr-l9-u7",
+          "lecture": "L9",
+          "interval_units": 7,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Lightened weekend (2.5h total)."
+    },
+    {
+      "date": "2026-12-28",
+      "day_of_week": "Mon",
+      "day_type": "weekday",
+      "max_hours": 2,
+      "unit": "Unit 3",
+      "core_tasks": [
+        {
+          "id": "core-l12-p2",
+          "title": "Lecture 12 Deep-Dive (Part 2 of 2)",
+          "lecture": "L12",
+          "category": "lecture",
+          "difficulty": "hard",
+          "part": {
+            "current": 2,
+            "total": 2
+          },
+          "estimated_hours": 1.75
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l10-u7",
+          "lecture": "L10",
+          "interval_units": 7,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Light Monday (2.0h total) before Week 2 ramp-up; finishes L12 (3.0h total)."
+    },
+    {
+      "date": "2026-12-29",
+      "day_of_week": "Tue",
+      "day_type": "weekday",
+      "max_hours": 3,
+      "unit": "Unit 3",
+      "core_tasks": [
+        {
+          "id": "core-l13-p1",
+          "title": "Lecture 13 Deep-Dive (Part 1 of 2)",
+          "lecture": "L13",
+          "category": "lecture",
+          "difficulty": "hard",
+          "part": {
+            "current": 1,
+            "total": 2
+          },
+          "estimated_hours": 2
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l12-u1",
+          "lecture": "L12",
+          "interval_units": 1,
+          "estimated_hours": 0.25
+        },
+        {
+          "id": "sr-l11-u7",
+          "lecture": "L11",
+          "interval_units": 7,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Week 2 ramp begins (2.5h total)."
+    },
+    {
+      "date": "2026-12-30",
+      "day_of_week": "Wed",
+      "day_type": "weekday",
+      "max_hours": 3,
+      "unit": "Unit 3-4",
+      "core_tasks": [
+        {
+          "id": "core-l13-p2",
+          "title": "Lecture 13 Deep-Dive (Part 2 of 2)",
+          "lecture": "L13",
+          "category": "lecture",
+          "difficulty": "hard",
+          "part": {
+            "current": 2,
+            "total": 2
+          },
+          "estimated_hours": 1
+        },
+        {
+          "id": "core-l14-p1",
+          "title": "Lecture 14 Deep-Dive (Part 1 of 2)",
+          "lecture": "L14",
+          "category": "lecture",
+          "difficulty": "hard",
+          "part": {
+            "current": 1,
+            "total": 2
+          },
+          "estimated_hours": 1.25
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l12-u3",
+          "lecture": "L12",
+          "interval_units": 3,
+          "estimated_hours": 0.5
+        }
+      ],
+      "notes": "Steady ramp (2.75h total). Completes L13 (3.0h total) and starts L14."
+    },
+    {
+      "date": "2026-12-31",
+      "day_of_week": "Thu",
+      "day_type": "weekday",
+      "max_hours": 3,
+      "unit": "Unit 4",
+      "core_tasks": [
+        {
+          "id": "core-l14-p2",
+          "title": "Lecture 14 Deep-Dive (Part 2 of 2)",
+          "lecture": "L14",
+          "category": "lecture",
+          "difficulty": "hard",
+          "part": {
+            "current": 2,
+            "total": 2
+          },
+          "estimated_hours": 1.75
+        },
+        {
+          "id": "core-l15-p1",
+          "title": "Lecture 15 Deep-Dive (Part 1 of 2)",
+          "lecture": "L15",
+          "category": "lecture",
+          "difficulty": "hard",
+          "part": {
+            "current": 1,
+            "total": 2
+          },
+          "estimated_hours": 0.75
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l13-u1",
+          "lecture": "L13",
+          "interval_units": 1,
+          "estimated_hours": 0.5
+        }
+      ],
+      "notes": "Week 2 target pace (3.0h total). Completes L14 (3.0h total) before New Year's."
+    },
+    {
+      "date": "2027-01-01",
+      "day_of_week": "Fri",
+      "day_type": "holiday",
+      "max_hours": 0,
+      "unit": "Holiday",
+      "core_tasks": [],
+      "sr_tasks": [],
+      "notes": "New Year's Day — Excluded from study schedule."
+    },
+    {
+      "date": "2027-01-02",
+      "day_of_week": "Sat",
+      "day_type": "weekend",
+      "max_hours": 3,
+      "unit": "Unit 3",
+      "core_tasks": [
+        {
+          "id": "core-pset3",
+          "title": "Problem Set 3 (Unit 3: L12-L13)",
+          "category": "pset",
+          "difficulty": "hard",
+          "estimated_hours": 2.5
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l13-u3",
+          "lecture": "L13",
+          "interval_units": 3,
+          "estimated_hours": 0.25
+        },
+        {
+          "id": "sr-l14-u1",
+          "lecture": "L14",
+          "interval_units": 1,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Consistent Week 2 pace (3.0h total)."
+    },
+    {
+      "date": "2027-01-03",
+      "day_of_week": "Sun",
+      "day_type": "weekend",
+      "max_hours": 3,
+      "unit": "Unit 4",
+      "core_tasks": [
+        {
+          "id": "core-l15-p2",
+          "title": "Lecture 15 Deep-Dive (Part 2 of 2)",
+          "lecture": "L15",
+          "category": "lecture",
+          "difficulty": "hard",
+          "part": {
+            "current": 2,
+            "total": 2
+          },
+          "estimated_hours": 2.25
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l12-u7",
+          "lecture": "L12",
+          "interval_units": 7,
+          "estimated_hours": 0.25
+        },
+        {
+          "id": "sr-l14-u3",
+          "lecture": "L14",
+          "interval_units": 3,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Consistent Week 2 pace (2.75h total). Completes L15 (3.0h total)."
+    },
+    {
+      "date": "2027-01-04",
+      "day_of_week": "Mon",
+      "day_type": "weekday",
+      "max_hours": 4,
+      "unit": "Unit 4-5",
+      "core_tasks": [
+        {
+          "id": "core-pset4",
+          "title": "Problem Set 4 (Unit 4: L14-L15)",
+          "category": "pset",
+          "difficulty": "hard",
+          "estimated_hours": 2.5
+        },
+        {
+          "id": "core-l16-p1",
+          "title": "Lecture 16 Deep-Dive (Part 1 of 2)",
+          "lecture": "L16",
+          "category": "lecture",
+          "difficulty": "hard",
+          "part": {
+            "current": 1,
+            "total": 2
+          },
+          "estimated_hours": 1
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l15-u1",
+          "lecture": "L15",
+          "interval_units": 1,
+          "estimated_hours": 0.25
+        },
+        {
+          "id": "sr-l13-u7",
+          "lecture": "L13",
+          "interval_units": 7,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Week 3 begins (4.0h cap). Completes Unit 4 Pset and starts Unit 5 trio."
+    },
+    {
+      "date": "2027-01-05",
+      "day_of_week": "Tue",
+      "day_type": "weekday",
+      "max_hours": 4,
+      "unit": "Unit 5",
+      "core_tasks": [
+        {
+          "id": "core-l16-p2",
+          "title": "Lecture 16 Deep-Dive (Part 2 of 2)",
+          "lecture": "L16",
+          "category": "lecture",
+          "difficulty": "hard",
+          "part": {
+            "current": 2,
+            "total": 2
+          },
+          "estimated_hours": 2
+        },
+        {
+          "id": "core-l17-p1",
+          "title": "Lecture 17 Deep-Dive (Part 1 of 2)",
+          "lecture": "L17",
+          "category": "lecture",
+          "difficulty": "hard",
+          "part": {
+            "current": 1,
+            "total": 2
+          },
+          "estimated_hours": 1.5
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l15-u3",
+          "lecture": "L15",
+          "interval_units": 3,
+          "estimated_hours": 0.25
+        },
+        {
+          "id": "sr-l14-u7",
+          "lecture": "L14",
+          "interval_units": 7,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Completes L16 (3.0h total) and covers first half of L17."
+    },
+    {
+      "date": "2027-01-06",
+      "day_of_week": "Wed",
+      "day_type": "weekday",
+      "max_hours": 4,
+      "unit": "Unit 5",
+      "core_tasks": [
+        {
+          "id": "core-l17-p2",
+          "title": "Lecture 17 Deep-Dive (Part 2 of 2)",
+          "lecture": "L17",
+          "category": "lecture",
+          "difficulty": "hard",
+          "part": {
+            "current": 2,
+            "total": 2
+          },
+          "estimated_hours": 1.5
+        },
+        {
+          "id": "core-l18-p1",
+          "title": "Lecture 18 Deep-Dive (Part 1 of 2)",
+          "lecture": "L18",
+          "category": "lecture",
+          "difficulty": "hard",
+          "part": {
+            "current": 1,
+            "total": 2
+          },
+          "estimated_hours": 2
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l16-u1",
+          "lecture": "L16",
+          "interval_units": 1,
+          "estimated_hours": 0.5
+        }
+      ],
+      "notes": "Completes L17 (3.0h total) and starts L18."
+    },
+    {
+      "date": "2027-01-07",
+      "day_of_week": "Thu",
+      "day_type": "weekday",
+      "max_hours": 4,
+      "unit": "Unit 5",
+      "core_tasks": [
+        {
+          "id": "core-l18-p2",
+          "title": "Lecture 18 Deep-Dive (Part 2 of 2)",
+          "lecture": "L18",
+          "category": "lecture",
+          "difficulty": "hard",
+          "part": {
+            "current": 2,
+            "total": 2
+          },
+          "estimated_hours": 1
+        },
+        {
+          "id": "core-pset5-p1",
+          "title": "Problem Set 5 (Part 1 of 2)",
+          "category": "pset",
+          "difficulty": "hard",
+          "part": {
+            "current": 1,
+            "total": 2
+          },
+          "estimated_hours": 2.5
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l17-u1",
+          "lecture": "L17",
+          "interval_units": 1,
+          "estimated_hours": 0.25
+        },
+        {
+          "id": "sr-l16-u3",
+          "lecture": "L16",
+          "interval_units": 3,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Completes L18 (3.0h total) and bulk of Pset 5."
+    },
+    {
+      "date": "2027-01-08",
+      "day_of_week": "Fri",
+      "day_type": "weekday",
+      "max_hours": 4,
+      "unit": "Unit 5-6",
+      "core_tasks": [
+        {
+          "id": "core-pset5-p2",
+          "title": "Problem Set 5 (Part 2 of 2)",
+          "category": "pset",
+          "difficulty": "hard",
+          "part": {
+            "current": 2,
+            "total": 2
+          },
+          "estimated_hours": 0.5
+        },
+        {
+          "id": "core-l19",
+          "title": "Lecture 19 Deep-Dive",
+          "lecture": "L19",
+          "category": "lecture",
+          "difficulty": "hard",
+          "estimated_hours": 3
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l18-u1",
+          "lecture": "L18",
+          "interval_units": 1,
+          "estimated_hours": 0.25
+        },
+        {
+          "id": "sr-l15-u7",
+          "lecture": "L15",
+          "interval_units": 7,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Finishes Pset 5 and completes full 3.0h deep-dive on L19."
+    },
+    {
+      "date": "2027-01-09",
+      "day_of_week": "Sat",
+      "day_type": "weekend",
+      "max_hours": 4,
+      "unit": "Unit 6",
+      "core_tasks": [
+        {
+          "id": "core-l20",
+          "title": "Lecture 20 Deep-Dive",
+          "lecture": "L20",
+          "category": "lecture",
+          "difficulty": "hard",
+          "estimated_hours": 3
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l17-u3",
+          "lecture": "L17",
+          "interval_units": 3,
+          "estimated_hours": 0.25
+        },
+        {
+          "id": "sr-l19-u1",
+          "lecture": "L19",
+          "interval_units": 1,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Full 3.0h deep-dive on L20, completing all 9 hard lectures (L12-L20 at 3.0h each). 0.5h buffer."
+    },
+    {
+      "date": "2027-01-10",
+      "day_of_week": "Sun",
+      "day_type": "weekend",
+      "max_hours": 4,
+      "unit": "Unit 6",
+      "core_tasks": [
+        {
+          "id": "core-pset6",
+          "title": "Problem Set 6 (Unit 6: L19-L20)",
+          "category": "pset",
+          "difficulty": "hard",
+          "estimated_hours": 3
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l18-u3",
+          "lecture": "L18",
+          "interval_units": 3,
+          "estimated_hours": 0.25
+        },
+        {
+          "id": "sr-l20-u1",
+          "lecture": "L20",
+          "interval_units": 1,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Completes Unit 6 Pset with 0.5h flex buffer."
+    },
+    {
+      "date": "2027-01-11",
+      "day_of_week": "Mon",
+      "day_type": "weekday",
+      "max_hours": 4,
+      "unit": "Unit 7",
+      "core_tasks": [
+        {
+          "id": "core-l21",
+          "title": "Lecture 21 Review",
+          "lecture": "L21",
+          "category": "lecture",
+          "difficulty": "standard",
+          "estimated_hours": 1.25
+        },
+        {
+          "id": "core-l22",
+          "title": "Lecture 22 Review",
+          "lecture": "L22",
+          "category": "lecture",
+          "difficulty": "standard",
+          "estimated_hours": 1.25
+        },
+        {
+          "id": "core-pset7-p1",
+          "title": "Problem Set 7 (Part 1 of 2)",
+          "category": "pset",
+          "difficulty": "standard",
+          "part": {
+            "current": 1,
+            "total": 2
+          },
+          "estimated_hours": 1
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l16-u7",
+          "lecture": "L16",
+          "interval_units": 7,
+          "estimated_hours": 0.25
+        },
+        {
+          "id": "sr-l19-u3",
+          "lecture": "L19",
+          "interval_units": 3,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Completes all lectures (L9-L22) and starts Pset 7."
+    },
+    {
+      "date": "2027-01-12",
+      "day_of_week": "Tue",
+      "day_type": "weekday",
+      "max_hours": 4,
+      "unit": "Unit 7",
+      "core_tasks": [
+        {
+          "id": "core-pset7-p2",
+          "title": "Problem Set 7 (Part 2 of 2)",
+          "category": "pset",
+          "difficulty": "standard",
+          "part": {
+            "current": 2,
+            "total": 2
+          },
+          "estimated_hours": 1.5
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l21-u1",
+          "lecture": "L21",
+          "interval_units": 1,
+          "estimated_hours": 0.25
+        },
+        {
+          "id": "sr-l22-u1",
+          "lecture": "L22",
+          "interval_units": 1,
+          "estimated_hours": 0.25
+        },
+        {
+          "id": "sr-l17-u7",
+          "lecture": "L17",
+          "interval_units": 7,
+          "estimated_hours": 0.25
+        },
+        {
+          "id": "sr-l20-u3",
+          "lecture": "L20",
+          "interval_units": 3,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Light pre-exam day (2.5h total) with 1.5h catch-up/rest buffer before Practice Exam 1."
+    },
+    {
+      "date": "2027-01-13",
+      "day_of_week": "Wed",
+      "day_type": "weekday",
+      "max_hours": 4,
+      "unit": "Exams",
+      "core_tasks": [
+        {
+          "id": "core-exam1",
+          "title": "Practice Exam 1 (Timed)",
+          "category": "exam",
+          "difficulty": "hard",
+          "estimated_hours": 2.5
+        },
+        {
+          "id": "core-exam1-review",
+          "title": "Practice Exam 1 Grading & Error Review",
+          "category": "review",
+          "difficulty": "standard",
+          "estimated_hours": 1.25
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l18-u7",
+          "lecture": "L18",
+          "interval_units": 7,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Log missed concepts from Exam 1 to target before Exam 2."
+    },
+    {
+      "date": "2027-01-14",
+      "day_of_week": "Thu",
+      "day_type": "weekday",
+      "max_hours": 4,
+      "unit": "Exams",
+      "core_tasks": [
+        {
+          "id": "core-exam2",
+          "title": "Practice Exam 2 (Timed)",
+          "category": "exam",
+          "difficulty": "hard",
+          "estimated_hours": 2.5
+        },
+        {
+          "id": "core-exam2-review",
+          "title": "Practice Exam 2 Grading & Final Review",
+          "category": "review",
+          "difficulty": "standard",
+          "estimated_hours": 1.25
+        }
+      ],
+      "sr_tasks": [
+        {
+          "id": "sr-l21-u3",
+          "lecture": "L21",
+          "interval_units": 3,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Final curriculum wrap-up and targeted SR on weak areas."
+    }
+  ]
+}
