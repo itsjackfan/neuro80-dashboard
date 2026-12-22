@@ -20,6 +20,7 @@ import {
   isLectureL12toL20,
 } from '@/lib/format';
 import { CalendarData, CoreTask, SrTask } from '@/lib/types';
+import { deriveLectures } from '@/lib/lectures';
 import { useLocalToday } from '@/lib/useLocalToday';
 import { useStudyState } from '@/lib/useStudyState';
 import { buildEffectiveSchedule } from '@/lib/validators';
@@ -31,7 +32,7 @@ interface TodayViewProps {
 type ViewMode = 'day' | 'lecture';
 
 export function TodayView({ calendar }: TodayViewProps) {
-  const { state, toggleComplete, setLectureStage } = useStudyState();
+  const { state, toggleComplete, setTaskCompleted } = useStudyState();
   const { deviceToday, resolvedToday } = useLocalToday(calendar);
 
   const [selectedDate, setSelectedDate] = useState<string>(
@@ -73,29 +74,17 @@ export function TodayView({ calendar }: TodayViewProps) {
   );
 
   const lectureStats = useMemo(() => {
-    const set = new Set<string>();
-    for (const d of calendar.days) {
-      for (const t of d.core_tasks) {
-        if (t.category === 'lecture' && t.lecture) {
-          set.add(t.lecture);
-        }
-      }
-      for (const sr of d.sr_tasks) {
-        set.add(sr.lecture);
-      }
-    }
-    const list = [...set];
+    const derived = deriveLectures(effectiveDays, state, resolvedToday);
     let done = 0;
     let review = 0;
-    for (const lec of list) {
-      const stage = state.lectureStage?.[lec] ?? 'learn';
-      if (stage === 'done') done += 1;
-      else if (stage === 'review') review += 1;
+    for (const lec of derived) {
+      if (lec.stage === 'done') done += 1;
+      else if (lec.stage === 'review') review += 1;
     }
-    const total = list.length;
+    const total = derived.length;
     const pct = total ? Math.round(((review * 0.5 + done) / total) * 100) : 0;
     return { done, total, pct };
-  }, [calendar, state.lectureStage]);
+  }, [effectiveDays, state, resolvedToday]);
 
   const dayIndex = Math.max(
     0,
@@ -358,7 +347,7 @@ export function TodayView({ calendar }: TodayViewProps) {
           effectiveDays={effectiveDays}
           todayDate={resolvedToday}
           state={state}
-          onSetStage={setLectureStage}
+          onSetTaskCompleted={setTaskCompleted}
         />
       ) : (
         <section className="mt-7 flex-1 space-y-6 sm:mt-8">

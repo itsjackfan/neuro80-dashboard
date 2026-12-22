@@ -153,6 +153,19 @@ export function useStudyState() {
     [commit]
   );
 
+  const setTaskCompleted = useCallback(
+    (taskId: string, done: boolean) => {
+      commit((prev) => ({
+        ...prev,
+        completed: {
+          ...prev.completed,
+          [taskId]: done,
+        },
+      }));
+    },
+    [commit]
+  );
+
   const addTime = useCallback(
     (taskId: string, deltaHours: number) => {
       commit((prev) => {
@@ -213,6 +226,7 @@ export function useStudyState() {
     hydrated,
     setState,
     toggleComplete,
+    setTaskCompleted,
     addTime,
     setReschedules,
     revertReschedule,

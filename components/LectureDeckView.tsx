@@ -4,29 +4,20 @@ import { PointerEvent, useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown, ChevronUp } from 'lucide-react';
 import {
   formatShortDate,
-  friendlyDeckSubline,
   friendlyLectureLabel,
-  isLectureL12toL20,
+  friendlyReviewLabel,
+  friendlyReviewSubline,
+  friendlyTaskSubline,
   lectureNumber,
 } from '@/lib/format';
-import { EffectiveDay, LectureStage, PersistedState } from '@/lib/types';
-
-interface LectureCardInfo {
-  lecture: string;
-  parts: number;
-  estimatedHours: number;
-  reviewHours: number;
-  extraFocus: boolean;
-  learnDates: string[];
-  reviewDates: string[];
-  isToday: boolean;
-}
+import { DerivedLecture, deriveLectures } from '@/lib/lectures';
+import { EffectiveDay, PersistedState } from '@/lib/types';
 
 interface LectureDeckViewProps {
   effectiveDays: EffectiveDay[];
   todayDate: string;
   state: PersistedState;
-  onSetStage: (lecture: string, stage: LectureStage) => void;
+  onSetTaskCompleted: (taskId: string, done: boolean) => void;
 }
 
 const SWIPE_THRESHOLD = 88;
@@ -34,64 +25,26 @@ const EXIT_MS = 260;
 
 interface SwipeDeckProps {
   title: string;
-  cards: LectureCardInfo[];
+  cards: DerivedLecture[];
   mode: 'learn' | 'review';
   emptyLabel: string;
   todayDate: string;
-  onAdvance: (lecture: string) => void;
-  onMoveBack?: (lecture: string) => void;
+  onAdvance: (card: DerivedLecture) => void;
+  onMoveBack?: (card: DerivedLecture) => void;
 }
 
-function formatDateRange(dates: string[]): string {
-  if (dates.length === 0) return '';
-  if (dates.length === 1) return formatShortDate(dates[0]);
-  return `${formatShortDate(dates[0])} – ${formatShortDate(dates[dates.length - 1])}`;
+function canGoBack(card: DerivedLecture): boolean {
+  return Boolean(card.lastCompletedSrPass || card.lastCompletedCorePart);
 }
 
-function isFromPastDay(
-  card: LectureCardInfo,
-  mode: 'learn' | 'review',
-  todayDate: string
-): boolean {
-  if (mode === 'learn') {
-    return (
-      card.learnDates.some((d) => d < todayDate) ||
-      card.reviewDates.some((d) => d < todayDate)
-    );
+function getActiveStepTaskId(card: DerivedLecture, mode: 'learn' | 'review'): string {
+  if (mode === 'learn' && card.nextCorePart) {
+    return card.nextCorePart.task.id;
   }
-  return card.reviewDates.some((d) => d < todayDate);
-}
-
-function earliestDueDate(card: LectureCardInfo, mode: 'learn' | 'review'): string {
-  const dates =
-    mode === 'learn'
-      ? [...card.learnDates, ...card.reviewDates]
-      : card.reviewDates.length > 0
-      ? card.reviewDates
-      : card.learnDates;
-  return dates.sort()[0] ?? '9999-12-31';
-}
-
-function getCardDateLabel(
-  card: LectureCardInfo,
-  mode: 'learn' | 'review',
-  todayDate: string
-): string {
-  if (mode === 'learn') {
-    if (card.learnDates.length > 0) {
-      return formatDateRange(card.learnDates);
-    }
-    const dueReview =
-      card.reviewDates.find((d) => d <= todayDate) ?? card.reviewDates[0];
-    return dueReview ? formatShortDate(dueReview) : '';
+  if (mode === 'review' && card.nextSrPass) {
+    return card.nextSrPass.task.id;
   }
-
-  const overdueReview = card.reviewDates.find((d) => d < todayDate);
-  if (overdueReview) return formatShortDate(overdueReview);
-  if (card.reviewDates.includes(todayDate)) return formatShortDate(todayDate);
-  const nextReview = card.reviewDates.find((d) => d > todayDate);
-  if (nextReview) return formatShortDate(nextReview);
-  return formatDateRange(card.learnDates);
+  return card.lecture;
 }
 
 function SwipeDeck({
@@ -106,29 +59,30 @@ function SwipeDeck({
   const [dragX, setDragX] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
   const [exitDir, setExitDir] = useState<'right' | 'left' | null>(null);
-  const [exitingLecture, setExitingLecture] = useState<string | null>(null);
+  const [exitingKey, setExitingKey] = useState<string | null>(null);
   const startXRef = useRef<number | null>(null);
   const pointerIdRef = useRef<number | null>(null);
 
   const top = cards[0];
   const peek1 = cards[1];
   const peek2 = cards[2];
-  const isExiting = top && exitingLecture === top.lecture;
-  const topIsPast = top ? isFromPastDay(top, mode, todayDate) : false;
+  const topKey = top ? `${top.lecture}-${getActiveStepTaskId(top, mode)}` : '';
+  const isExiting = Boolean(top && exitingKey === topKey);
+  const allowBack = Boolean(top && onMoveBack && canGoBack(top));
 
-  const triggerMove = (lecture: string, dir: 'right' | 'left') => {
-    if (exitingLecture) return;
+  const triggerMove = (card: DerivedLecture, key: string, dir: 'right' | 'left') => {
+    if (exitingKey) return;
     setIsDragging(false);
     setDragX(0);
     setExitDir(dir);
-    setExitingLecture(lecture);
+    setExitingKey(key);
     window.setTimeout(() => {
       if (dir === 'right') {
-        onAdvance(lecture);
+        onAdvance(card);
       } else if (onMoveBack) {
-        onMoveBack(lecture);
+        onMoveBack(card);
       }
-      setExitingLecture(null);
+      setExitingKey(null);
       setExitDir(null);
     }, EXIT_MS);
   };
@@ -145,7 +99,7 @@ function SwipeDeck({
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (!isDragging || startXRef.current === null || !top) return;
     const dx = event.clientX - startXRef.current;
-    setDragX(onMoveBack ? dx : Math.max(-24, dx));
+    setDragX(allowBack ? dx : Math.max(-24, dx));
   };
 
   const handlePointerEnd = (event: PointerEvent<HTMLDivElement>) => {
@@ -163,37 +117,48 @@ function SwipeDeck({
     setIsDragging(false);
 
     if (dx >= SWIPE_THRESHOLD) {
-      triggerMove(top.lecture, 'right');
-    } else if (onMoveBack && dx <= -SWIPE_THRESHOLD) {
-      triggerMove(top.lecture, 'left');
+      triggerMove(top, topKey, 'right');
+    } else if (allowBack && dx <= -SWIPE_THRESHOLD) {
+      triggerMove(top, topKey, 'left');
     } else {
       setDragX(0);
     }
   };
 
-  const subline = (card: LectureCardInfo) => {
-    if (card.parts === 0) {
-      return friendlyDeckSubline(
-        card.lecture,
-        'review',
-        card.extraFocus,
-        0,
-        0,
-        card.reviewHours
-      );
+  const subline = (card: DerivedLecture) => {
+    if (mode === 'learn' && card.nextCorePart) {
+      return friendlyTaskSubline(card.nextCorePart.task);
     }
-    return friendlyDeckSubline(
-      card.lecture,
-      mode,
-      card.extraFocus,
-      card.parts,
-      card.estimatedHours,
-      card.reviewHours
-    );
+    if (mode === 'review' && card.nextSrPass) {
+      return friendlyReviewSubline(card.nextSrPass.task);
+    }
+    return '';
   };
 
+  const badgeLabel = (card: DerivedLecture): string | null => {
+    if (mode === 'learn' && card.nextCorePart?.task.part) {
+      const { current, total } = card.nextCorePart.task.part;
+      return `Part ${current} of ${total}`;
+    }
+    if (mode === 'review' && card.nextSrPass) {
+      return friendlyReviewLabel(card.nextSrPass.task.interval_units);
+    }
+    return null;
+  };
+
+  const rightHint =
+    mode === 'learn'
+      ? top && top.remainingCoreCount > 1
+        ? '→ Next part'
+        : '→ Review'
+      : top && top.remainingSrCount > 1
+      ? '→ Later'
+      : '→ Done';
+
+  const leftHint = top?.lastCompletedSrPass ? '← Previous review' : '← Learn';
+
   const rightProgress = Math.min(1, Math.max(0, dragX / SWIPE_THRESHOLD));
-  const leftProgress = onMoveBack
+  const leftProgress = allowBack
     ? Math.min(1, Math.max(0, -dragX / SWIPE_THRESHOLD))
     : 0;
 
@@ -204,7 +169,7 @@ function SwipeDeck({
       ? 'translate3d(120%, -6px, 0) rotate(6deg)'
       : 'translate3d(48px, -18px, 0) scale(0.92)';
 
-  const cardSurface = topIsPast
+  const cardSurface = top?.isPastDay
     ? 'border-violet-300 bg-violet-50/55 hover:border-violet-400'
     : top?.extraFocus
     ? 'border-violet-200 bg-white hover:border-violet-300'
@@ -241,7 +206,7 @@ function SwipeDeck({
           )}
 
           <div
-            key={top.lecture}
+            key={topKey}
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerEnd}
@@ -267,7 +232,7 @@ function SwipeDeck({
                 style={{ opacity: rightProgress }}
                 className="pointer-events-none absolute top-3.5 right-3.5 rounded-full bg-violet-100 px-2.5 py-0.5 text-[11px] font-medium text-violet-700"
               >
-                {mode === 'learn' ? '→ Review' : '→ Done'}
+                {rightHint}
               </span>
             )}
 
@@ -276,7 +241,7 @@ function SwipeDeck({
                 style={{ opacity: leftProgress }}
                 className="pointer-events-none absolute top-3.5 left-3.5 rounded-full bg-gray-100 px-2.5 py-0.5 text-[11px] font-medium text-gray-600"
               >
-                ← Learn
+                {leftHint}
               </span>
             )}
 
@@ -285,12 +250,8 @@ function SwipeDeck({
                 type="button"
                 role="checkbox"
                 aria-checked={false}
-                aria-label={
-                  mode === 'learn'
-                    ? `Move ${friendlyLectureLabel(top.lecture)} to Review`
-                    : `Finish ${friendlyLectureLabel(top.lecture)}`
-                }
-                onClick={() => triggerMove(top.lecture, 'right')}
+                aria-label={`Complete ${friendlyLectureLabel(top.lecture)}`}
+                onClick={() => triggerMove(top, topKey, 'right')}
                 className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-gray-300 bg-white text-transparent transition-all duration-150 hover:border-violet-400 hover:bg-violet-50 hover:text-violet-500 active:scale-90"
               >
                 <Check className="h-4 w-4" strokeWidth={2.75} />
@@ -303,15 +264,20 @@ function SwipeDeck({
                   </h4>
                   <span
                     className={`shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium tabular-nums ${
-                      topIsPast
+                      top.isPastDay
                         ? 'bg-violet-200/80 text-violet-800'
                         : top.isToday
                         ? 'bg-violet-100 text-violet-700'
                         : 'bg-gray-100 text-gray-500'
                     }`}
                   >
-                    {getCardDateLabel(top, mode, todayDate)}
+                    {formatShortDate(top.activeDate)}
                   </span>
+                  {badgeLabel(top) && (
+                    <span className="shrink-0 rounded-full bg-violet-50 px-2 py-0.5 text-[10px] font-medium text-violet-700">
+                      {badgeLabel(top)}
+                    </span>
+                  )}
                   {top.extraFocus && (
                     <span className="shrink-0 rounded-full border border-violet-200 bg-violet-50 px-2 py-0.5 text-[10px] font-medium text-violet-700">
                       Extra focus
@@ -325,7 +291,7 @@ function SwipeDeck({
             </div>
 
             <div className="flex items-center justify-between gap-2 text-[11px] text-gray-400">
-              <span>{onMoveBack ? 'Swipe left or right' : 'Swipe right or tap'}</span>
+              <span>{allowBack ? 'Swipe left or right' : 'Swipe right or tap'}</span>
               <span className="shrink-0 tabular-nums text-violet-500">
                 {cards.length > 1 ? `+${cards.length - 1} more` : 'Last one'}
               </span>
@@ -341,105 +307,72 @@ export function LectureDeckView({
   effectiveDays,
   todayDate,
   state,
-  onSetStage,
+  onSetTaskCompleted,
 }: LectureDeckViewProps) {
   const [showDone, setShowDone] = useState(false);
 
-  const lectures = useMemo<LectureCardInfo[]>(() => {
-    const map = new Map<string, LectureCardInfo>();
+  const lectures = useMemo(
+    () => deriveLectures(effectiveDays, state, todayDate),
+    [effectiveDays, state, todayDate]
+  );
 
-    const ensure = (lecture: string): LectureCardInfo => {
-      const existing = map.get(lecture);
-      if (existing) return existing;
-      const created: LectureCardInfo = {
-        lecture,
-        parts: 0,
-        estimatedHours: 0,
-        reviewHours: 0,
-        extraFocus: isLectureL12toL20(lecture),
-        learnDates: [],
-        reviewDates: [],
-        isToday: false,
-      };
-      map.set(lecture, created);
-      return created;
-    };
-
-    for (const entry of effectiveDays) {
-      for (const { task } of entry.coreTasks) {
-        if (task.category === 'lecture' && task.lecture) {
-          const item = ensure(task.lecture);
-          item.parts += 1;
-          item.estimatedHours += task.estimated_hours;
-          if (!item.learnDates.includes(entry.day.date)) {
-            item.learnDates.push(entry.day.date);
-          }
-        }
-      }
-      for (const { task } of entry.srTasks) {
-        const item = ensure(task.lecture);
-        if (task.interval_units === 1 || item.reviewHours === 0) {
-          item.reviewHours = task.estimated_hours;
-        }
-        if (!item.reviewDates.includes(entry.day.date)) {
-          item.reviewDates.push(entry.day.date);
-        }
-      }
-    }
-
-    const list = [...map.values()].sort(
-      (a, b) => lectureNumber(a.lecture) - lectureNumber(b.lecture)
-    );
-
-    for (const item of list) {
-      item.learnDates.sort();
-      item.reviewDates.sort();
-      item.isToday =
-        item.learnDates.some((d) => d <= todayDate) ||
-        item.reviewDates.some((d) => d <= todayDate);
-    }
-
-    return list;
-  }, [effectiveDays, todayDate]);
-
-  const stageOf = (lecture: string): LectureStage =>
-    state.lectureStage?.[lecture] ?? 'learn';
-
-  const sortDeck = (cards: LectureCardInfo[], mode: 'learn' | 'review') =>
+  const sortDeck = (cards: DerivedLecture[]) =>
     [...cards].sort((a, b) => {
-      const aPast = isFromPastDay(a, mode, todayDate) ? 0 : 1;
-      const bPast = isFromPastDay(b, mode, todayDate) ? 0 : 1;
+      const aPast = a.isPastDay ? 0 : 1;
+      const bPast = b.isPastDay ? 0 : 1;
       if (aPast !== bPast) return aPast - bPast;
-      const dateCmp = earliestDueDate(a, mode).localeCompare(
-        earliestDueDate(b, mode)
-      );
+      const dateCmp = a.activeDate.localeCompare(b.activeDate);
       if (dateCmp !== 0) return dateCmp;
       return lectureNumber(a.lecture) - lectureNumber(b.lecture);
     });
 
   const todayLearn = sortDeck(
-    lectures.filter((l) => l.isToday && stageOf(l.lecture) === 'learn'),
-    'learn'
+    lectures.filter((l) => l.isToday && l.stage === 'learn')
   );
   const todayReview = sortDeck(
-    lectures.filter((l) => l.isToday && stageOf(l.lecture) === 'review'),
-    'review'
+    lectures.filter((l) => l.isToday && l.stage === 'review')
   );
   const laterLearn = sortDeck(
-    lectures.filter((l) => !l.isToday && stageOf(l.lecture) === 'learn'),
-    'learn'
+    lectures.filter((l) => !l.isToday && l.stage === 'learn')
   );
   const laterReview = sortDeck(
-    lectures.filter((l) => !l.isToday && stageOf(l.lecture) === 'review'),
-    'review'
+    lectures.filter((l) => !l.isToday && l.stage === 'review')
   );
-  const doneCards = lectures.filter((l) => stageOf(l.lecture) === 'done');
+  const doneCards = lectures.filter((l) => l.stage === 'done');
 
   const allDone =
     todayLearn.length === 0 &&
     todayReview.length === 0 &&
     laterLearn.length === 0 &&
     laterReview.length === 0;
+
+  const handleAdvanceLearn = (card: DerivedLecture) => {
+    if (card.nextCorePart) {
+      onSetTaskCompleted(card.nextCorePart.task.id, true);
+    }
+  };
+
+  const handleAdvanceReview = (card: DerivedLecture) => {
+    if (card.nextSrPass) {
+      onSetTaskCompleted(card.nextSrPass.task.id, true);
+    }
+  };
+
+  const handleMoveBackFromReview = (card: DerivedLecture) => {
+    if (card.lastCompletedSrPass) {
+      onSetTaskCompleted(card.lastCompletedSrPass.task.id, false);
+    } else if (card.lastCompletedCorePart) {
+      onSetTaskCompleted(card.lastCompletedCorePart.task.id, false);
+    }
+  };
+
+  const handleReopenFromDone = (card: DerivedLecture) => {
+    if (card.lastCompletedSrPass) {
+      onSetTaskCompleted(card.lastCompletedSrPass.task.id, false);
+    } else if (card.lastCompletedCorePart) {
+      onSetTaskCompleted(card.lastCompletedCorePart.task.id, false);
+    }
+  };
 
   return (
     <section className="mt-7 flex-1 sm:mt-8">
@@ -466,7 +399,7 @@ export function LectureDeckView({
                 mode="learn"
                 emptyLabel="Nothing today"
                 todayDate={todayDate}
-                onAdvance={(lecture) => onSetStage(lecture, 'review')}
+                onAdvance={handleAdvanceLearn}
               />
 
               <SwipeDeck
@@ -475,8 +408,8 @@ export function LectureDeckView({
                 mode="review"
                 emptyLabel="Nothing today"
                 todayDate={todayDate}
-                onAdvance={(lecture) => onSetStage(lecture, 'done')}
-                onMoveBack={(lecture) => onSetStage(lecture, 'learn')}
+                onAdvance={handleAdvanceReview}
+                onMoveBack={handleMoveBackFromReview}
               />
             </div>
           </div>
@@ -495,7 +428,7 @@ export function LectureDeckView({
                 mode="learn"
                 emptyLabel="All caught up"
                 todayDate={todayDate}
-                onAdvance={(lecture) => onSetStage(lecture, 'review')}
+                onAdvance={handleAdvanceLearn}
               />
 
               <SwipeDeck
@@ -504,8 +437,8 @@ export function LectureDeckView({
                 mode="review"
                 emptyLabel="Nothing yet"
                 todayDate={todayDate}
-                onAdvance={(lecture) => onSetStage(lecture, 'done')}
-                onMoveBack={(lecture) => onSetStage(lecture, 'learn')}
+                onAdvance={handleAdvanceReview}
+                onMoveBack={handleMoveBackFromReview}
               />
             </div>
           </div>
@@ -535,7 +468,7 @@ export function LectureDeckView({
                   type="button"
                   role="checkbox"
                   aria-checked={true}
-                  onClick={() => onSetStage(card.lecture, 'review')}
+                  onClick={() => handleReopenFromDone(card)}
                   className="flex min-h-[48px] w-full items-center gap-3 rounded-xl border border-gray-100 bg-white px-4 py-2.5 text-left transition-all duration-150 hover:border-violet-200 active:scale-[0.99]"
                 >
                   <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border border-violet-500 bg-violet-500 text-white">
@@ -545,9 +478,7 @@ export function LectureDeckView({
                     {friendlyLectureLabel(card.lecture)}
                   </span>
                   <span className="text-[11px] tabular-nums text-gray-300">
-                    {card.learnDates.length > 0
-                      ? formatDateRange(card.learnDates)
-                      : formatShortDate(card.reviewDates[0] ?? todayDate)}
+                    {formatShortDate(card.activeDate)}
                   </span>
                   {card.extraFocus && (
                     <span className="rounded-full bg-violet-50 px-2 py-0.5 text-[10px] text-violet-400">
