@@ -5,6 +5,7 @@
     "end_date": "2027-01-14",
     "excluded_dates": {
       "2026-12-21": "Break Day",
+      "2026-12-23": "Break Day",
       "2026-12-25": "Christmas Day",
       "2026-12-26": "Priority Date",
       "2027-01-01": "New Year's Day"
@@ -136,8 +137,18 @@
     {
       "date": "2026-12-23",
       "day_of_week": "Wed",
+      "day_type": "break",
+      "max_hours": 0,
+      "unit": "Break",
+      "core_tasks": [],
+      "sr_tasks": [],
+      "notes": "Break day — amortized Dec 23 load across Dec 24 and Dec 27."
+    },
+    {
+      "date": "2026-12-24",
+      "day_of_week": "Thu",
       "day_type": "weekday",
-      "max_hours": 2,
+      "max_hours": 2.5,
       "unit": "Unit 2",
       "core_tasks": [
         {
@@ -147,32 +158,18 @@
           "category": "lecture",
           "difficulty": "standard",
           "estimated_hours": 1.25
-        }
-      ],
-      "sr_tasks": [
+        },
         {
-          "id": "sr-l9-u1",
-          "lecture": "L9",
-          "interval_units": 1,
-          "estimated_hours": 0.25
-        }
-      ],
-      "notes": "Light weekday (1.5h total)."
-    },
-    {
-      "date": "2026-12-24",
-      "day_of_week": "Thu",
-      "day_type": "weekday",
-      "max_hours": 2,
-      "unit": "Unit 2",
-      "core_tasks": [
-        {
-          "id": "core-l11",
-          "title": "Lecture 11 Review",
+          "id": "core-l11-p1",
+          "title": "Lecture 11 Review (Part 1 of 2)",
           "lecture": "L11",
           "category": "lecture",
           "difficulty": "standard",
-          "estimated_hours": 1.25
+          "part": {
+            "current": 1,
+            "total": 2
+          },
+          "estimated_hours": 0.75
         }
       ],
       "sr_tasks": [
@@ -183,13 +180,13 @@
           "estimated_hours": 0.25
         },
         {
-          "id": "sr-l10-u1",
-          "lecture": "L10",
+          "id": "sr-l9-u1",
+          "lecture": "L9",
           "interval_units": 1,
           "estimated_hours": 0.25
         }
       ],
-      "notes": "Light Christmas Eve session (1.75h total). Completes Unit 2 lectures."
+      "notes": "Adjusted Christmas Eve session (2.5h total). Completes L10 and starts L11."
     },
     {
       "date": "2026-12-25",
@@ -215,9 +212,21 @@
       "date": "2026-12-27",
       "day_of_week": "Sun",
       "day_type": "weekend",
-      "max_hours": 2.5,
-      "unit": "Unit 1",
+      "max_hours": 3.25,
+      "unit": "Unit 1-2",
       "core_tasks": [
+        {
+          "id": "core-l11-p2",
+          "title": "Lecture 11 Review (Part 2 of 2)",
+          "lecture": "L11",
+          "category": "lecture",
+          "difficulty": "standard",
+          "part": {
+            "current": 2,
+            "total": 2
+          },
+          "estimated_hours": 0.5
+        },
         {
           "id": "core-pset1",
           "title": "Problem Set 1 (Unit 1: L8-L9)",
@@ -227,6 +236,12 @@
         }
       ],
       "sr_tasks": [
+        {
+          "id": "sr-l10-u1",
+          "lecture": "L10",
+          "interval_units": 1,
+          "estimated_hours": 0.25
+        },
         {
           "id": "sr-l9-u3",
           "lecture": "L9",
@@ -240,7 +255,7 @@
           "estimated_hours": 0.25
         }
       ],
-      "notes": "Lightened Sunday (2.5h total) following priority date."
+      "notes": "Amortized Sunday (3.25h total) following priority date. Completes L11 and Pset 1."
     },
     {
       "date": "2026-12-28",
