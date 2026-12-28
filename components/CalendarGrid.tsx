@@ -111,7 +111,9 @@ export function CalendarGrid({
                 </div>
                 <div className="mt-0.5 truncate text-xs text-gray-500">
                   {totalTasks === 0
-                    ? 'Nothing scheduled'
+                    ? day.unit === 'CATCHING UP'
+                      ? 'CATCHING UP'
+                      : 'Nothing scheduled'
                     : coreTasks.map((c) => getShortTaskLabel(c.task)).join(', ')}
                   {srTasks.length > 0 &&
                     `${coreTasks.length ? ' · ' : ''}${srTasks.length} ${
@@ -225,6 +227,10 @@ export function CalendarGrid({
 
                   {budget.isLockedHoliday ? (
                     <div className="mt-3 text-[11px] text-gray-400">Day off</div>
+                  ) : totalTasks === 0 && day.unit === 'CATCHING UP' ? (
+                    <div className="mt-3 text-[10px] font-medium tracking-wide text-violet-600">
+                      CATCHING UP
+                    </div>
                   ) : (
                     <div className="mt-1.5 space-y-1">
                       {coreTasks.map(({ task }) => {

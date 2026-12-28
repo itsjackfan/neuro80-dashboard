@@ -367,7 +367,9 @@ export function TodayView({ calendar }: TodayViewProps) {
             </div>
           ) : totalTasks === 0 ? (
             <div className="rounded-2xl border border-dashed border-gray-200 px-6 py-14 text-center">
-              <p className="text-base text-gray-500">Nothing today</p>
+              <p className="text-base text-gray-500">
+                {day.unit === 'CATCHING UP' ? 'CATCHING UP' : 'Nothing today'}
+              </p>
             </div>
           ) : (
             <>

@@ -173,6 +173,12 @@ export function DayDrawer({
           <Lock className="mx-auto h-5 w-5 text-gray-400" />
           <p className="mt-2 text-sm text-gray-500">Day off</p>
         </div>
+      ) : coreTasks.length === 0 && srTasks.length === 0 ? (
+        <div className="mt-4 rounded-lg border border-dashed border-gray-200 px-4 py-8 text-center">
+          <p className="text-sm text-gray-500">
+            {day.unit === 'CATCHING UP' ? 'CATCHING UP' : 'Nothing scheduled'}
+          </p>
+        </div>
       ) : (
         <div className="mt-4 space-y-4">
           {coreTasks.length > 0 && (

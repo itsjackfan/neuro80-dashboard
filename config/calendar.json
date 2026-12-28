@@ -212,7 +212,17 @@
       "date": "2026-12-27",
       "day_of_week": "Sun",
       "day_type": "weekend",
-      "max_hours": 3.25,
+      "max_hours": 0,
+      "unit": "CATCHING UP",
+      "core_tasks": [],
+      "sr_tasks": [],
+      "notes": "CATCHING UP — completed Dec 24 work; remaining exercises shifted to Dec 28-29."
+    },
+    {
+      "date": "2026-12-28",
+      "day_of_week": "Mon",
+      "day_type": "weekday",
+      "max_hours": 3,
       "unit": "Unit 1-2",
       "core_tasks": [
         {
@@ -237,17 +247,36 @@
       ],
       "sr_tasks": [
         {
-          "id": "sr-l10-u1",
-          "lecture": "L10",
-          "interval_units": 1,
-          "estimated_hours": 0.25
-        },
-        {
           "id": "sr-l9-u3",
           "lecture": "L9",
           "interval_units": 3,
           "estimated_hours": 0.25
         },
+        {
+          "id": "sr-l10-u1",
+          "lecture": "L10",
+          "interval_units": 1,
+          "estimated_hours": 0.25
+        }
+      ],
+      "notes": "Shifted Dec 27 block (3.0h total). Completes L11, Pset 1, L9 (+3u), and L10 (+1u)."
+    },
+    {
+      "date": "2026-12-29",
+      "day_of_week": "Tue",
+      "day_type": "weekday",
+      "max_hours": 2.25,
+      "unit": "Unit 2",
+      "core_tasks": [
+        {
+          "id": "core-pset2",
+          "title": "Problem Set 2 (Unit 2: L10-L11)",
+          "category": "pset",
+          "difficulty": "standard",
+          "estimated_hours": 2
+        }
+      ],
+      "sr_tasks": [
         {
           "id": "sr-l11-u1",
           "lecture": "L11",
@@ -255,25 +284,22 @@
           "estimated_hours": 0.25
         }
       ],
-      "notes": "Amortized Sunday (3.25h total) following priority date. Completes L11 and Pset 1."
+      "notes": "Completes all of Pset 2 and L11 (+1u) (2.25h total)."
     },
     {
-      "date": "2026-12-28",
-      "day_of_week": "Mon",
+      "date": "2026-12-30",
+      "day_of_week": "Wed",
       "day_type": "weekday",
-      "max_hours": 2,
-      "unit": "Unit 2",
+      "max_hours": 3.75,
+      "unit": "Unit 3",
       "core_tasks": [
         {
-          "id": "core-pset2-p1",
-          "title": "Problem Set 2 (Part 1 of 2)",
-          "category": "pset",
-          "difficulty": "standard",
-          "part": {
-            "current": 1,
-            "total": 2
-          },
-          "estimated_hours": 1.5
+          "id": "core-l12",
+          "title": "Lecture 12 Deep-Dive",
+          "lecture": "L12",
+          "category": "lecture",
+          "difficulty": "hard",
+          "estimated_hours": 3
         }
       ],
       "sr_tasks": [
@@ -288,47 +314,6 @@
           "lecture": "L10",
           "interval_units": 3,
           "estimated_hours": 0.25
-        }
-      ],
-      "notes": "Light Monday (2.0h total) before Week 2 ramp-up. Completes L8 1-3-7 SR cycle."
-    },
-    {
-      "date": "2026-12-29",
-      "day_of_week": "Tue",
-      "day_type": "weekday",
-      "max_hours": 3,
-      "unit": "Unit 2-3",
-      "core_tasks": [
-        {
-          "id": "core-pset2-p2",
-          "title": "Problem Set 2 (Part 2 of 2)",
-          "category": "pset",
-          "difficulty": "standard",
-          "part": {
-            "current": 2,
-            "total": 2
-          },
-          "estimated_hours": 0.5
-        },
-        {
-          "id": "core-l12-p1",
-          "title": "Lecture 12 Deep-Dive (Part 1 of 2)",
-          "lecture": "L12",
-          "category": "lecture",
-          "difficulty": "hard",
-          "part": {
-            "current": 1,
-            "total": 2
-          },
-          "estimated_hours": 1.5
-        }
-      ],
-      "sr_tasks": [
-        {
-          "id": "sr-l11-u3",
-          "lecture": "L11",
-          "interval_units": 3,
-          "estimated_hours": 0.25
         },
         {
           "id": "sr-l9-u7",
@@ -337,68 +322,22 @@
           "estimated_hours": 0.25
         }
       ],
-      "notes": "Week 2 ramp begins (2.5h total). Finishes Pset 2 and starts hard core (L12-L20)."
-    },
-    {
-      "date": "2026-12-30",
-      "day_of_week": "Wed",
-      "day_type": "weekday",
-      "max_hours": 3,
-      "unit": "Unit 3",
-      "core_tasks": [
-        {
-          "id": "core-l12-p2",
-          "title": "Lecture 12 Deep-Dive (Part 2 of 2)",
-          "lecture": "L12",
-          "category": "lecture",
-          "difficulty": "hard",
-          "part": {
-            "current": 2,
-            "total": 2
-          },
-          "estimated_hours": 1.5
-        },
-        {
-          "id": "core-l13-p1",
-          "title": "Lecture 13 Deep-Dive (Part 1 of 2)",
-          "lecture": "L13",
-          "category": "lecture",
-          "difficulty": "hard",
-          "part": {
-            "current": 1,
-            "total": 2
-          },
-          "estimated_hours": 1
-        }
-      ],
-      "sr_tasks": [
-        {
-          "id": "sr-l10-u7",
-          "lecture": "L10",
-          "interval_units": 7,
-          "estimated_hours": 0.25
-        }
-      ],
-      "notes": "Steady ramp (2.75h total). Completes L12 (3.0h total) and starts L13."
+      "notes": "Starts hard core with full L12 (3.75h total). Finishes L8 and L9 1-3-7 cycles."
     },
     {
       "date": "2026-12-31",
       "day_of_week": "Thu",
       "day_type": "weekday",
-      "max_hours": 3,
+      "max_hours": 3.75,
       "unit": "Unit 3",
       "core_tasks": [
         {
-          "id": "core-l13-p2",
-          "title": "Lecture 13 Deep-Dive (Part 2 of 2)",
+          "id": "core-l13",
+          "title": "Lecture 13 Deep-Dive",
           "lecture": "L13",
           "category": "lecture",
           "difficulty": "hard",
-          "part": {
-            "current": 2,
-            "total": 2
-          },
-          "estimated_hours": 2
+          "estimated_hours": 3
         }
       ],
       "sr_tasks": [
@@ -409,13 +348,13 @@
           "estimated_hours": 0.5
         },
         {
-          "id": "sr-l11-u7",
+          "id": "sr-l11-u3",
           "lecture": "L11",
-          "interval_units": 7,
+          "interval_units": 3,
           "estimated_hours": 0.25
         }
       ],
-      "notes": "Week 2 target pace (2.75h total). Completes L13 (3.0h total) before New Year's."
+      "notes": "Completes L13 (3.75h total) before New Year's."
     },
     {
       "date": "2027-01-01",
@@ -431,7 +370,7 @@
       "date": "2027-01-02",
       "day_of_week": "Sat",
       "day_type": "weekend",
-      "max_hours": 3,
+      "max_hours": 3.5,
       "unit": "Unit 3",
       "core_tasks": [
         {
@@ -454,9 +393,21 @@
           "lecture": "L12",
           "interval_units": 3,
           "estimated_hours": 0.25
+        },
+        {
+          "id": "sr-l10-u7",
+          "lecture": "L10",
+          "interval_units": 7,
+          "estimated_hours": 0.25
+        },
+        {
+          "id": "sr-l11-u7",
+          "lecture": "L11",
+          "interval_units": 7,
+          "estimated_hours": 0.25
         }
       ],
-      "notes": "Consistent Week 2 pace (3.0h total)."
+      "notes": "Completes Unit 3 Pset and finishes L10/L11 SR cycles (3.5h total)."
     },
     {
       "date": "2027-01-03",
