@@ -148,7 +148,7 @@
       "date": "2026-12-24",
       "day_of_week": "Thu",
       "day_type": "weekday",
-      "max_hours": 2.5,
+      "max_hours": 1.75,
       "unit": "Unit 2",
       "core_tasks": [
         {
@@ -158,18 +158,6 @@
           "category": "lecture",
           "difficulty": "standard",
           "estimated_hours": 1.25
-        },
-        {
-          "id": "core-l11-p1",
-          "title": "Lecture 11 Review (Part 1 of 2)",
-          "lecture": "L11",
-          "category": "lecture",
-          "difficulty": "standard",
-          "part": {
-            "current": 1,
-            "total": 2
-          },
-          "estimated_hours": 0.75
         }
       ],
       "sr_tasks": [
@@ -186,7 +174,7 @@
           "estimated_hours": 0.25
         }
       ],
-      "notes": "Adjusted Christmas Eve session (2.5h total). Completes L10 and starts L11."
+      "notes": "Adjusted Christmas Eve session (1.75h total). Completes L10 and reviews."
     },
     {
       "date": "2026-12-25",
@@ -222,20 +210,16 @@
       "date": "2026-12-28",
       "day_of_week": "Mon",
       "day_type": "weekday",
-      "max_hours": 3,
+      "max_hours": 3.75,
       "unit": "Unit 1-2",
       "core_tasks": [
         {
-          "id": "core-l11-p2",
-          "title": "Lecture 11 Review (Part 2 of 2)",
+          "id": "core-l11",
+          "title": "Lecture 11 Review",
           "lecture": "L11",
           "category": "lecture",
           "difficulty": "standard",
-          "part": {
-            "current": 2,
-            "total": 2
-          },
-          "estimated_hours": 0.5
+          "estimated_hours": 1.25
         },
         {
           "id": "core-pset1",
@@ -259,7 +243,7 @@
           "estimated_hours": 0.25
         }
       ],
-      "notes": "Shifted Dec 27 block (3.0h total). Completes L11, Pset 1, L9 (+3u), and L10 (+1u)."
+      "notes": "Shifted Dec 27 block (3.75h total). Completes L11, Pset 1, L9 (+3u), and L10 (+1u)."
     },
     {
       "date": "2026-12-29",
